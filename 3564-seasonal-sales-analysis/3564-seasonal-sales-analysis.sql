@@ -1,36 +1,36 @@
 # Write your MySQL query statement below
-WITH SeasonalSales AS (
-    SELECT 
-        CASE 
-            WHEN MONTH(s.sale_date) IN (12, 1, 2) THEN 'Winter'
-            WHEN MONTH(s.sale_date) IN (3, 4, 5) THEN 'Spring'
-            WHEN MONTH(s.sale_date) IN (6, 7, 8) THEN 'Summer'
-            ELSE 'Fall'
-        END AS season,
+with seasonal_sales as (
+    select
+        case
+            when month(s.sale_date) in (12, 1, 2) then 'Winter'
+            when month(s.sale_date) in (3, 4, 5) then 'Spring'
+            when month(s.sale_date) in (6, 7, 8) then 'Summer'
+            else 'Fall'
+        end as season,
         p.category,
-        SUM(s.quantity) AS total_quantity,
-        SUM(s.quantity * s.price) AS total_revenue
-    FROM sales s
-    JOIN products p ON s.product_id = p.product_id
-    GROUP BY season, p.category
+        sum(s.quantity) as total_quantity,
+        sum(s.quantity * s.price) as total_revenue
+    from sales s
+    join products p on s.product_id = p.product_id
+    group by season, p.category
 ),
-RankedCategories AS (
-    SELECT 
+ranked_sales as (
+    select
         season,
         category,
         total_quantity,
         total_revenue,
-        ROW_NUMBER() OVER (
-            PARTITION BY season 
-            ORDER BY total_quantity DESC, total_revenue DESC, category ASC
-        ) AS rn
-    FROM SeasonalSales
+        row_number() over (
+            partition by season
+            order by total_quantity desc, total_revenue desc, category asc
+        ) as rn
+    from seasonal_sales
 )
-SELECT 
+select
     season,
     category,
     total_quantity,
     total_revenue
-FROM RankedCategories
-WHERE rn = 1
-ORDER BY season ASC;
+from ranked_sales
+where rn = 1
+order by season asc;
