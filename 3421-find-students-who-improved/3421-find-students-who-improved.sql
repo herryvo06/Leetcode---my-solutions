@@ -1,26 +1,22 @@
-# Write your MySQL query statement below
-with ranked as (
-    select student_id
-        , subject
-        , score
-        , row_number() over (partition by student_id, subject order by exam_date asc) as rn_asc
-        , row_number() over (partition by student_id, subject order by exam_date desc) as rn_desc
-    from Scores
+WITH RankedScores AS (
+    SELECT
+        student_id,
+        subject,
+        FIRST_VALUE(score) OVER (
+            PARTITION BY student_id, subject
+            ORDER BY exam_date ASC
+        ) AS first_score,
+        FIRST_VALUE(score) OVER (
+            PARTITION BY student_id, subject
+            ORDER BY exam_date DESC
+        ) AS latest_score
+    FROM Scores
 )
-
-select f.student_id
-    , f.subject
-    , f.score as first_score
-    , l.score as latest_score
-from ranked f 
-join ranked l 
-on f.student_id = l.student_id
-and f.subject = l.subject
-and f.rn_asc = 1
-and l.rn_desc = 1
-where f.rn_desc > 1
-and l.score > f.score
-order by f.student_id asc, f.subject asc
-
-
-
+SELECT DISTINCT
+    student_id,
+    subject,
+    first_score,
+    latest_score
+FROM RankedScores
+WHERE latest_score > first_score
+ORDER BY student_id ASC, subject ASC;
