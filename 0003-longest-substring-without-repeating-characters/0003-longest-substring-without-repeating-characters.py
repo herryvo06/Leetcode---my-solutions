@@ -5,7 +5,6 @@ class Solution:
         max_len = 0
         
         for right, char in enumerate(s):
-            # If char was seen inside the current window, move left past its previous index
             if char in seen and seen[char] >= left:
                 left = seen[char] + 1
             
