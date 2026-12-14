@@ -1,24 +1,30 @@
 class Solution:
     def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
-        res = []
-        candidates.sort()  # Sorting enables early pruning when remaining < num
+        results = []
+        # Sorting allows us to stop early when a candidate exceeds the remaining target
+        candidates.sort()
 
-        def backtrack(start: int, path: list[int], remaining: int) -> None:
+        def backtrack(remaining: int, start_index: int, current_path: list[int]):
+            # Base case: exact target reached
             if remaining == 0:
-                res.append(path.copy())
+                results.append(list(current_path))
                 return
 
-            for i in range(start, len(candidates)):
+            for i in range(start_index, len(candidates)):
                 num = candidates[i]
-                # Since candidates is sorted, no subsequent number can fit either
+                
+                # Pruning: since candidates is sorted, no subsequent numbers will fit
                 if num > remaining:
                     break
-
-                path.append(num)
+                
+                # Choose the candidate
+                current_path.append(num)
+                
                 # Pass `i` (not `i + 1`) because the same number can be reused
-                backtrack(i, path, remaining - num)
-                path.pop()  # Backtrack
+                backtrack(remaining - num, i, current_path)
+                
+                # Undo the choice (backtrack) to explore the next candidate
+                current_path.pop()
 
-        backtrack(0, [], target)
-        return res
-        
+        backtrack(target, 0, [])
+        return results
