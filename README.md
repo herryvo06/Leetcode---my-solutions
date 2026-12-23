@@ -87,6 +87,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0055-jump-game](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0055-jump-game/) | Medium |
 | [0139-word-break](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0139-word-break/) | Medium |
 | [0213-house-robber-ii](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0213-house-robber-ii/) | Medium |
+| [0343-integer-break](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0343-integer-break/) | Medium |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element/) | Medium |
 ## Manacher
 | Problem Name | Difficulty |
@@ -159,6 +160,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | ------- | ------- |
 | [0067-add-binary](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0067-add-binary/) | Easy |
 | [0231-power-of-two](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0231-power-of-two/) | Easy |
+| [0343-integer-break](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0343-integer-break/) | Medium |
 ## Bit Manipulation
 | Problem Name | Difficulty |
 | ------- | ------- |
