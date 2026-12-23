@@ -158,10 +158,12 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0067-add-binary](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0067-add-binary/) | Easy |
+| [0231-power-of-two](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0231-power-of-two/) | Easy |
 ## Bit Manipulation
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0067-add-binary](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0067-add-binary/) | Easy |
+| [0231-power-of-two](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0231-power-of-two/) | Easy |
 ## Simulation
 | Problem Name | Difficulty |
 | ------- | ------- |
@@ -195,4 +197,8 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0215-kth-largest-element-in-an-array](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0215-kth-largest-element-in-an-array/) | Medium |
+## Recursion
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0231-power-of-two](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/0231-power-of-two/) | Easy |
 <!---LeetCode Topics End-->
