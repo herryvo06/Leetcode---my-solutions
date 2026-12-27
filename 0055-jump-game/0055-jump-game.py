@@ -1,27 +1,18 @@
 class Solution:
     def canJump(self, nums: list[int]) -> bool:
-        n = len(nums)
-        dp = [False] * n
-        # dp[i]: There is a way from position i to reach the last index
-        # dp[n-1] = True
-        # for i in range(n-2,-1, -1):
-        #     if nums[i] >= n-1-i:
-        #         dp[i] = True
-        #     else:
-        #         for j in range(nums[i]+1):
-        #             if dp[i+j]:
-        #                 dp[i] = True
-        #                 break
-        # return dp[0]
+        max_reach = 0
+        last_index = len(nums) - 1
         
-        dp[n-1] = True
-        for i in range(n-2, -1, -1):
-            for j in range(1, nums[i]+1):
-                if dp[i+j] or dp[(i+j)%n]:
-                    dp[i] = True
-                    break
-        return dp[0]
-    
-
-
-        
+        for i, jump in enumerate(nums):
+            # If the current index is beyond our farthest reachable index
+            if i > max_reach:
+                return False
+            
+            # Update the farthest index we can reach
+            max_reach = max(max_reach, i + jump)
+            
+            # Early exit if we can already reach the end
+            if max_reach >= last_index:
+                return True
+                
+        return True
