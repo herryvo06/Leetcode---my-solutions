@@ -42,6 +42,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [1495-friendly-movies-streamed-last-month](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/1495-friendly-movies-streamed-last-month/) | Easy |
 | [1907-count-salary-categories](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/1907-count-salary-categories/) | Medium |
 | [3421-find-students-who-improved](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/3421-find-students-who-improved/) | Medium |
+| [3451-find-invalid-ip-addresses](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/3451-find-invalid-ip-addresses/) | Hard |
 | [3475-dna-pattern-recognition](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/3475-dna-pattern-recognition/) | Medium |
 | [3497-analyze-subscription-conversion](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/3497-analyze-subscription-conversion/) | Medium |
 | [3521-find-product-recommendation-pairs](https://github.com/cookie2006-gif/Leetcode---my-solutions/tree/main/3521-find-product-recommendation-pairs/) | Medium |
