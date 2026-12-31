@@ -1,22 +1,9 @@
 # Write your MySQL query statement below
-with belongs as (
-    select e.name 
-        , e.salary
-        , d.name as Department
-    from Employee e
-    left join Department d
-    on e.departmentId = d.id
-), ranked as (
-    select name
-        , salary as Salary
-        , Department
-        , rank() over (partition by Department order by salary desc) as rk
-    from belongs
-)
-
-select Department
-    , name as Employee
-    , Salary
-from ranked
-where rk = 1
-    
+SELECT d.name AS Department, e.name AS Employee, e.salary AS Salary
+FROM Employee e
+JOIN Department d ON d.id = e.departmentId
+WHERE (e.departmentId, e.salary) IN (
+    SELECT departmentId, MAX(salary)
+    FROM Employee
+    GROUP BY departmentId
+);
